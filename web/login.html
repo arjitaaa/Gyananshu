@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="login.css">
+    <script>
+        function toggleMenu() {
+            const navList = document.querySelector(".nav-list");
+            navList.classList.toggle("active");
+        }
+    </script>
+</head>
+<body>
+   <nav class="navbar">
+    <div class="logo"><img src="images/logo.png" alt="logo"></div>
+    <div class="menu-icon" onclick="toggleMenu()">&#9776;</div>
+    <ul class="nav-list">
+        <li><a href="index.html">HOME</a></li>
+        <li><a href="aboutus.html">ABOUT US</a></li>
+        <li><a href="register.html">REGISTRATION</a></li>
+        <!--<li><a href="contactus.html">CONTACT US</a></li>-->
+        <li><a href="search.html">SEARCH</a></li>
+        <li class="login-item">
+            <a href="#">LOGIN</a>
+            <div class="dropdown">
+                <a href="login.html">Faculty</a>
+                <a href="adminLogin.html">Admin</a>
+            </div>
+        </li>
+    </ul>
+    <div class="BVlogo">
+        <img src="images/BVLogo.png" alt="BV Logo" height="70px" width="auto" />
+    </div>
+</nav>
+
+     Login Form 
+    <main class="container">
+        <form action="login" method="post" class="login-form">
+            <h2>Login</h2>
+            
+            <label for="email">Email:</label>
+            <input type="email" name="email" id="email" required>
+
+            <label for="password">Password:</label>
+            <input type="password" name="password" id="password" required>
+
+            <div class="forgot-password">
+                <a href="forgotpassword.html">Forgot Password?</a>
+            </div>
+<br/>
+            <button type="submit">Login</button>
+
+<!--            <div class="social-login">
+                <p align="center"><b>OR</b></p>
+                <button type="button" class="google-login">Login with Google</button>
+                <button type="button" class="linkedin-login">Login with LinkedIn</button>
+            </div>-->
+       
+            <div class="register-link">
+                <p>Don't have an account? <a href="register.html">Register</a></p>
+            </div>
+        </form>
+    </main>
+    
+    <footer>
+        <h3 class="contact">Get in touch</h3>
+        <h4>Department of Computer Science<br>Banasthali Vidyapith<br>Jaipur, Rajasthan</h4>
+        <h5 class="fill-white">Copyright &copy;2025 Gyananshu: The Research Nexus</h5>
+    </footer>
+</body>
+</html>

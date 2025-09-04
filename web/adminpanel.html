@@ -1,0 +1,282 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel</title>
+    <script>
+        function loadTables() {
+            fetch("LoadTablesServlet")
+                .then(response => response.json())
+                .then(data => {
+                    let tableSelect = document.getElementById("tableSelect");
+                    tableSelect.innerHTML = "<option value=''>Select a Table</option>";
+                    data.forEach(table => {
+                        tableSelect.innerHTML += `<option value="${table}">${table}</option>`;
+                    });
+                })
+                .catch(error => console.error("Error fetching tables:", error));
+        }
+
+        function loadTableData() {
+            const selectedTable = document.getElementById("tableSelect").value;
+
+            if (!selectedTable) return;
+            
+            const deleteBox = document.getElementById("deleteFacultyBox");
+            if (deleteBox) {
+                deleteBox.style.display = selectedTable === "faculty" ? "block" : "none";
+            }
+
+            fetch("LoadTableDataServlet?table=" + selectedTable)
+                .then(response => response.json())
+                .then(result => {
+                    const columns = result.columns;
+                    const data = result.data;
+                    const tableHead = document.getElementById("adminTableHead");
+                    const tableBody = document.getElementById("adminTableBody");
+
+                    tableHead.innerHTML = "";
+                    tableBody.innerHTML = "";
+
+                    let headerRow = "<tr>";
+                    columns.forEach(col => {
+                        headerRow += `<th>${col}</th>`;
+                    });
+
+                    if (selectedTable === "admin") {
+                        headerRow += "<th>Action</th>";
+                    }
+
+                    headerRow += "</tr>";
+                    tableHead.innerHTML = headerRow;
+
+                    data.forEach(row => {
+                        let rowHtml = "<tr>";
+                        columns.forEach(col => {
+                            rowHtml += `<td>${row[col]}</td>`;
+                        });
+
+                        if (selectedTable === "admin") {
+                            const rowData = `'${row["a_email"]}', '${row["a_password"]}', '${row["a_phone"]}', '${row["pass"]}'`;
+                            rowHtml += `<td><button onclick="editAdmin(${rowData})">Edit</button></td>`;
+                        }
+
+                        rowHtml += "</tr>";
+                        tableBody.innerHTML += rowHtml;
+                    });
+                })
+                .catch(error => console.error("Error loading data:", error));
+        }
+
+        function editAdmin(a_email, a_password, a_phone, pass) {
+            const formHtml = `
+                <div id="editForm">
+                    <h3>Edit Admin</h3>
+                    <input type="hidden" id="originalEmail" value="${a_email}">
+
+                    <label>Email:</label><br>
+                    <input type="text" id="editEmail" value="${a_email}"><br><br>
+
+                    <label>Password:</label><br>
+                    <input type="text" id="editPassword" value="${a_password}"><br><br>
+
+                    <label>Phone:</label><br>
+                    <input type="text" id="editPhone" value="${a_phone}"><br><br>
+
+                    <label>Pass (Hashed):</label><br>
+                    <input type="text" id="editPass" value="${pass}"><br><br>
+
+                    <button class="edit-btn" onclick="updateAdmin()">Save</button>
+                    <button class="edit-btn" onclick="cancelEdit()">Cancel</button>
+                </div>
+            `;
+            document.getElementById("editFormContainer").innerHTML = formHtml;
+        }
+
+        function updateAdmin() {
+            const oldEmail = document.getElementById("originalEmail").value;
+            const newEmail = document.getElementById("editEmail").value;
+            const password = document.getElementById("editPassword").value;
+            const phone = document.getElementById("editPhone").value;
+            const pass = document.getElementById("editPass").value;
+
+            fetch("UpdateAdminServlet", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/x-www-form-urlencoded"
+                },
+                body: `old_email=${encodeURIComponent(oldEmail)}&a_email=${encodeURIComponent(newEmail)}&a_password=${encodeURIComponent(password)}&a_phone=${encodeURIComponent(phone)}&pass=${encodeURIComponent(pass)}`
+            })
+            .then(response => response.text())
+            .then(result => {
+                alert(result);
+                cancelEdit();
+                loadTableData();
+            })
+            .catch(error => {
+                console.error("Error updating admin:", error);
+                alert("Update failed.");
+            });
+        }
+
+        function cancelEdit() {
+            document.getElementById("editFormContainer").innerHTML = "";
+        }
+
+        function deleteFaculty(event) {
+            event.preventDefault();
+
+            const facultyId = document.getElementById("facultyId").value.trim();
+            if (!facultyId) {
+                alert("Please enter a Faculty ID.");
+                return;
+            }
+
+            if (!confirm("Are you sure you want to delete this faculty and all related data?")) {
+                return;
+            }
+
+            fetch("deleteFaculty", {
+                method: "POST",
+                headers: { "Content-Type": "application/x-www-form-urlencoded" },
+                body: "facultyId=" + encodeURIComponent(facultyId)
+            })
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error("Network response was not OK");
+                }
+                return response.json();
+            })
+            .then(data => {
+                alert("Faculty deleted successfully.");
+                document.getElementById("facultyId").value = "";
+                loadTableData();
+            })
+            .catch(error => {
+                console.error("Delete error:", error);
+                alert("Error deleting faculty.");
+            });
+        }
+
+        window.onload = loadTables;
+    </script>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            padding: 20px;
+            text-align: center;
+        }
+        table {
+            width: 90%;
+            margin: 60px auto;
+            border-collapse: collapse;
+            background: white;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        th, td {
+            padding: 10px;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+        th {
+            background-color: #007bff;
+            color: white;
+        }
+        select, .load-btn, .edit-btn {
+            padding: 10px;
+            font-size: 16px;
+            margin: 10px;
+            border-radius: 5px;
+        }
+        .load-btn {
+            background-color: #28a745;
+            color: white;
+            border: none;
+        }
+        .load-btn:hover {
+            background-color: #218838;
+        }
+        .edit-btn {
+            background-color: #ffc107;
+            border: none;
+            cursor: pointer;
+        }
+        .edit-btn:hover {
+            background-color: #e0a800;
+        }
+        #editForm {
+            display: block;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+            width: 350px;
+            margin: 0 auto;
+            position: fixed;
+            top: 20%;
+            left: 50%;
+            transform: translate(-50%, -20%);
+            z-index: 1000;
+        }
+        #deleteFacultyBox {
+            display: none; 
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 250px;
+            padding: 15px;
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            text-align: center;
+            z-index: 999;
+        }
+        #deleteFacultyBox input {
+            width: 90%;
+            padding: 8px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        #deleteFacultyBox button {
+            background-color: #dc3545;
+            color: white;
+            padding: 8px 16px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        #deleteFacultyBox button:hover {
+            background-color: #c82333;
+        }
+    </style>
+</head>
+<body>
+    <h2>Admin Panel</h2>
+    <label for="tableSelect">Select Table:</label>
+    <select id="tableSelect"></select>
+    <button class="load-btn" onclick="loadTableData()">Load Table</button>
+
+    <table>
+        <thead id="adminTableHead"></thead>
+        <tbody id="adminTableBody"></tbody>
+    </table>
+
+    <div id="deleteFacultyBox">
+        <h3>Delete Faculty</h3>
+        <form id="deleteFacultyForm" onsubmit="return deleteFaculty(event)">
+            <label for="facultyId">Faculty ID:</label>
+            <input type="text" id="facultyId" name="facultyId" required>
+            <button type="submit">Delete Faculty</button>
+        </form>
+    </div>
+
+    <div id="editFormContainer"></div>
+</body>
+</html>

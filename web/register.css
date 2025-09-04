@@ -1,0 +1,254 @@
+/* CSS - practice.css */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Times New Roman , sans-serif;
+}
+
+.navbar {
+    background-color: #003366;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+}
+
+.logo img {
+    max-height: 70px;
+}
+
+.menu-icon {
+    display: none;
+    font-size: 30px;
+    color: white;
+    cursor: pointer;
+}
+
+.nav-list {
+    list-style: none;
+    display: flex;
+}
+
+.nav-list li {
+   position: relative;
+    margin: 0 15px;
+}
+
+.nav-list a {
+    text-decoration: none;
+    color: white;
+    font-weight: bold;
+    font-size: 19px; /* All nav items at 25px */
+    transition: color 0.3s ease-in-out;
+}
+
+.nav-list .dropdown {
+    display: none;
+    position: absolute;
+    background: #444;
+    top: 100%;
+    left: 0;
+    min-width: 150px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+.nav-list .dropdown a {
+    display: block;
+    padding: 10px;
+    color: white;
+    font-size: 19px; /* Dropdown items at 19px */
+}
+.nav-list li:hover .dropdown {
+    display: block;
+}
+
+/* Responsive Design */
+@media screen and (max-width: 768px) {
+    .menu-icon {
+        display: block;
+    }
+    
+    .nav-list {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 60px;
+        left: 0;
+        width: 100%;
+        background-color: #333;
+        text-align: center;
+        padding-top: 10px;
+    }
+    
+    .nav-list.active {
+        display: flex;
+    }
+    
+    .nav-list li {
+        margin: 15px 0;
+    }
+}
+/* Make LOGIN stand out */
+.nav-list .login-item > a {
+    font-size: 19px; /* Increase font size */
+    font-weight: bold; /* Make it bold */
+    color: #fcb08f; /* Different color */
+    text-transform: uppercase;
+    transition: 0.3s ease-in-out;
+}
+
+.nav-list .login-item > a:hover {
+    color: #69a4e8;
+     /* Slightly darker on hover */
+     
+}
+/* Social Login Section */
+.social-login {
+    margin: 20px 0;
+    text-align: center;
+}
+
+.social-login p {
+    margin-bottom: 10px;
+    font-size: 14px;
+    color: #555;
+}
+
+.google-login,
+.linkedin-login {
+    display: inline-block;
+    padding: 10px 20px;
+    color: white;
+    font-weight: bold;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin: 5px;
+    transition: background-color 0.3s;
+}
+
+.google-login {
+    background-color: #db4437;
+}
+
+.google-login:hover {
+    background-color: #c23321;
+}
+
+.linkedin-login {
+    background-color: #0077b5;
+}
+
+.linkedin-login:hover {
+    background-color: #005582;
+}
+
+.registration-form {
+    display: flex;
+    flex-direction: column;
+}
+.container {
+    background-color: white;
+    border-radius: 8px;
+    padding: 40px 30px;
+    margin: 100px auto 30px;
+    width: 90%;
+    max-width: 600px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+h2 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 20px;
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+label {
+    font-weight: bold;
+    color: #555;
+    margin-bottom: 5px;
+    display: block;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 14px;
+    box-sizing: border-box;
+    transition: border-color 0.3s;
+}
+
+input:focus,
+select:focus {
+    border-color: #007bff;
+    outline: none;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    background-color: #007bff;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+button:hover {
+    background-color: #0056b3;
+}
+
+/* Footer Styling */
+footer {
+    text-align: center;
+    background-color:#003366;
+    color: white;
+    padding: 20px 0;
+    margin-top: 0%;
+    width: 100%;
+}
+
+footer h3,
+footer h4,
+footer h5 {
+    margin: 10px 0;
+    color: white;
+}
+
+footer .fill-white {
+    font-size: 13px;
+    margin-top: 10px;
+}
+
+@media (max-width: 768px) {
+    .container {
+        width: 95%;
+        padding: 20px;
+    }
+
+    h2 {
+        font-size: 1.5rem;
+    }
+
+    .google-login,
+    .linkedin-login {
+        font-size: 14px;
+    }
+
+    button {
+        font-size: 14px;
+    }
+}

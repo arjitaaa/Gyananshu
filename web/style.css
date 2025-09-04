@@ -1,0 +1,374 @@
+/* CSS - practice.css */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Times New Roman , sans-serif;
+}
+
+.navbar {
+    background-color: #003366;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+}
+
+.logo img {
+    max-height: 70px;
+}
+
+.menu-icon {
+    display: none;
+    font-size: 30px;
+    color: white;
+    cursor: pointer;
+}
+
+.nav-list {
+    list-style: none;
+    display: flex;
+}
+
+.nav-list li {
+   position: relative;
+    margin: 0 15px;
+}
+
+.nav-list a {
+    text-decoration: none;
+    color: white;
+    font-weight: bold;
+    font-size: 19px; /* All nav items at 25px */
+    transition: color 0.3s ease-in-out;
+   
+}
+
+.nav-list .dropdown {
+    display: none;
+    position: absolute;
+    background: #444;
+    top: 100%;
+    left: 0;
+    min-width: 150px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+.nav-list .dropdown a {
+    display: block;
+    padding: 10px;
+    color: white;
+    font-size: 19px; /* Dropdown items at 19px */
+}
+.nav-list li:hover .dropdown {
+    display: block;
+}
+
+/* Responsive Design */
+@media screen and (max-width: 768px) {
+    .menu-icon {
+        display: block;
+    }
+    
+    .nav-list {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 60px;
+        left: 0;
+        width: 100%;
+        background-color: #333;
+        text-align: center;
+        padding-top: 10px;
+    }
+    
+    .nav-list.active {
+        display: flex;
+    }
+    
+    .nav-list li {
+        margin: 15px 0;
+    }
+}
+/* Make LOGIN stand out */
+.nav-list .login-item > a {
+    font-size: 19px; /* Increase font size */
+    font-weight: bold; /* Make it bold */
+    color: #fcb08f; /* Different color */
+    text-transform: uppercase;
+    transition: 0.3s ease-in-out;
+}
+
+.nav-list .login-item > a:hover {
+    color: #69a4e8;
+     /* Slightly darker on hover */
+     
+}
+
+
+
+
+/* Hero Section */
+.hero-section {
+    background-image: url('images/bg.jpg'); /* Make sure the path is correct */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed; /* Keeps background fixed on larger screens */
+    color: black; /* Adjust for contrast */
+    text-align: center;
+    padding: 100px 20px;
+    min-height: 100vh; /* Makes section take 80% of the viewport height */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Headings */
+.hero-section h1 {
+    font-size: 70px;
+    font-weight: bold;
+    /* margin-top: 60px; */
+    text-transform: uppercase;
+    margin-bottom: 22px;
+}
+
+.hero-section h2 {
+    font-size: 50px;
+    font-weight: 500;
+     margin-bottom: 20px; 
+}
+
+/* Paragraph */
+.hero-section p {
+    font-size: 22px;
+    line-height: 1.6;
+    max-width: 80%;
+    /* margin: auto; */
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .hero-section {
+        padding: 80px 20px;
+    }
+
+    .hero-section h1 {
+        font-size: 60px;
+    }
+
+    .hero-section h2 {
+        font-size: 35px;
+    }
+
+    .hero-section p {
+        font-size: 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    .hero-section {
+        background-attachment: scroll; /* Remove fixed effect for mobile */
+        padding: 70px 15px;
+    }
+
+    .hero-section h1 {
+        font-size: 50px;
+    }
+
+    .hero-section h2 {
+        font-size: 30px;
+    }
+
+    .hero-section p {
+        font-size: 18px;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-section {
+        padding: 60px 10px;
+    }
+
+    .hero-section h1 {
+        font-size: 42px;
+    }
+
+    .hero-section h2 {
+        font-size: 26px;
+    }
+
+    .hero-section p {
+        font-size: 16px;
+    }
+}
+
+
+
+
+
+
+
+
+
+header {
+    padding-top: 60px; /* Adjust based on navbar height */
+    background-color: #f8f9fa;
+}
+
+/* Center the H1 */
+h1 {
+    text-align: center;
+    font-size: 60px;
+    font-weight: 800;
+    color:#333;
+    margin-bottom: 30px;
+}
+
+
+
+
+/* Objectives Section */
+.sec {
+    background: linear-gradient(to right, #f2f2f2,#e6e6e6);
+    padding: 50px 30px;
+    border-radius: 10px;
+    width: 90%;
+    max-width: 1200px;
+    margin: 60px auto;
+    text-align: left;
+}
+
+.objective-heading {
+    font-size: 46px;
+    font-weight: 800;
+    color: #171414;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.divider {
+    width: 60%;
+    margin: 15px auto 25px;
+    border: 3px solid #444;
+}
+
+.objectives-list {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.objective-title {
+    font-size: 26px;
+    font-weight: 700;
+    color: #000;
+    margin-top: 25px;
+}
+
+.objective-description {
+    font-size: 20px;
+    color: #444;
+    line-height: 1.7;
+    font-weight: 500;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .about-container {
+        gap: 30px;
+    }
+
+    .about-content h2 {
+        font-size: 34px;
+    }
+
+    .about-content p {
+        font-size: 18px;
+    }
+
+    .objective-heading {
+        font-size: 40px;
+    }
+
+    .objective-title {
+        font-size: 24px;
+    }
+
+    .objective-description {
+        font-size: 18px;
+    }
+}
+
+@media (max-width: 768px) {
+    .about-container {
+        flex-direction: column;
+        text-align: center;
+        padding: 20px;
+    }
+
+    .image-container {
+        max-width: 90%;
+    }
+
+    .about-content {
+        max-width: 100%;
+        padding: 0;
+    }
+
+    .about-content h2 {
+        font-size: 30px;
+    }
+
+    .about-content p {
+        font-size: 18px;
+    }
+
+    .sec {
+        width: 95%;
+        padding: 25px;
+    }
+
+    .objective-heading {
+        font-size: 34px;
+    }
+
+    .objective-title {
+        font-size: 22px;
+    }
+
+    .objective-description {
+        font-size: 18px;
+    }
+}
+
+@media (max-width: 480px) {
+    h1 {
+        font-size: 48px;
+    }
+
+    .about-content h2 {
+        font-size: 26px;
+    }
+
+    .about-content p {
+        font-size: 16px;
+    }
+
+    .objective-heading {
+        font-size: 30px;
+    }
+
+    .objective-title {
+        font-size: 20px;
+    }
+
+    .objective-description {
+        font-size: 16px;
+    }
+}
+
+

@@ -1,0 +1,142 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration</title>
+    <link rel="stylesheet" href="register.css">
+    <script>
+        function toggleMenu() {
+            const navList = document.querySelector(".nav-list");
+            navList.classList.toggle("active");
+        }
+    </script>
+    <script>
+        
+        
+        // Function to validate form inputs
+        function validateForm(event) {
+            const name = document.getElementById("name").value;
+            const password = document.getElementById("password").value;
+            const confirmPassword = document.getElementById("confirmPassword").value;
+            const namePattern = /^[A-Za-z\s]+$/; // Allows alphabets and spaces
+        if (!namePattern.test(name)) {
+            alert("Name should contain alphabets only!");
+            event.preventDefault(); // Prevent form submission
+            return; // Stop further execution
+        }
+            // Check if passwords match
+            if (password !== confirmPassword) {
+                alert("Passwords do not match!"); // Show dialog box
+                event.preventDefault(); // Prevent form submission
+            }
+        }
+    </script>
+</head>
+<body>
+    <nav class="navbar">
+    <div class="logo"><img src="images/logo.png" alt="logo"></div>
+    <div class="menu-icon" onclick="toggleMenu()">&#9776;</div>
+    <ul class="nav-list">
+        <li><a href="index.html">HOME</a></li>
+        <li><a href="aboutus.html">ABOUT US</a></li>
+        <li><a href="register.html">REGISTRATION</a></li>
+        <!--<li><a href="contactus.html">CONTACT US</a></li>-->
+        <li><a href="search.html">SEARCH</a></li>
+        <li class="login-item">
+            <a href="#">LOGIN</a>
+            <div class="dropdown">
+                <a href="login.html">Faculty</a>
+                <a href="adminLogin.html">Admin</a>
+            </div>
+        </li>
+    </ul>
+    <div class="BVlogo">
+        <img src="images/BVLogo.png" alt="BV Logo" height="70px" width="auto" />
+    </div>
+</nav>
+    
+    <div class="container">
+        <h1 align="center">Registration</h1>
+
+        <form action="register" method="post" class="registration-form" onsubmit="validateForm(event)">
+            <!-- Title -->
+            <div class="form-group-inline">
+                <div class="form-control">
+                    <label for="title">Title</label>
+                    <select name="title" id="title" required>
+                        <option value="Mr">Mr.</option>
+                        <option value="Ms">Ms.</option>
+                        <option value="Mrs">Mrs.</option>
+                        <option value="Dr">Dr.</option>
+                    </select>
+                </div>
+            </div>
+            <!-- Name -->
+            <div class="form-control">
+                <label for="name">Full Name</label>
+                <input type="text" name="name" id="name" required>
+            </div>
+            <!-- DOB -->
+            <div class="form-control">
+                <label for="dob">Date of Birth</label>
+                <input type="date" name="dob" id="dob" required>
+            </div>
+            <!-- Gender -->
+            <div class="form-control">
+                <label for="gender">Gender</label>
+                <select name="gender" id="gender" required>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+            <!-- Email -->
+            <div class="form-control">
+                <label for="email">Email</label>
+                <input type="email" name="email" id="email" required>
+            </div>
+            <!-- Password -->
+            <div class="form-control">
+                <label for="password">Password</label>
+                <input type="password" name="password" id="password" required>
+            </div>
+            <!-- Confirm Password -->
+            <div class="form-control">
+                <label for="confirmPassword">Confirm Password</label>
+                <input type="password" name="confirmPassword" id="confirmPassword" required>
+            </div>
+            <!-- Department -->
+            <div class="form-control">
+                <label for="department">Department</label>
+                <input type="text" name="department" id="department" required>
+            </div>
+            <!-- Designation -->
+            <div class="form-control">
+                <label for="designation">Designation</label>
+                <select name="designation" id="designation" required>
+                    <option value="Professor">Professor</option>
+                    <option value="Assistant Professor">Assistant Professor</option>
+                    <option value="Research Associate">Research Associate</option>
+                    <option value="Associate Professor">Associate Professor</option>
+                </select>
+            </div>
+            <!-- Year of Joining -->
+            <div class="form-control">
+                <label for="yearJoining">Year of Joining</label>
+                <input type="number" name="yearJoining" id="yearJoining" required>
+            </div>
+
+            <button type="submit">SUBMIT</button>
+        </form>
+    </div>
+    
+    <footer>
+        <h3 class="contact">Get in touch</h3>
+        <h4>Department of Computer Science<br>Banasthali Vidyapith<br>Jaipur, Rajasthan</h4>
+        <h5 class="fill-white">Copyright &copy;2025 Gyananshu: The Research Nexus</h5>
+    </footer>
+</body>
+</html>
+

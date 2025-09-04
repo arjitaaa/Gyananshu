@@ -1,0 +1,173 @@
+/*        body {
+            
+            background-color: #f9f9f9;
+            
+            color: #333;
+            
+        }
+
+        * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+footer {
+    background-color: #003366;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 100%;
+    width: 100%;
+    position:fixed;
+    bottom: 0;
+}
+
+footer .contact {
+    font-size: 24px;
+}
+
+footer h4 {
+    color: white;
+    margin-top: 5px;
+}
+
+.fill-white {
+    color: white;
+    font-size: 13px;
+    margin-top: 30px;
+}
+
+
+
+.navbar {
+    background-color: #003366;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+}
+
+.logo img {
+    max-height: 70px;
+}
+
+.menu-icon {
+    display: none;
+    font-size: 30px;
+    color: white;
+    cursor: pointer;
+}
+
+.nav-list {
+    list-style: none;
+    display: flex;
+}
+
+.nav-list li {
+    margin: 0 15px;
+}
+
+.nav-list a {
+    text-decoration: none;
+    color: white;
+    font-weight: bold;
+    font-size: 15px;
+    transition: color 0.3s;
+}
+.nav-list a:hover{
+    color:#007bff;
+}
+
+ Responsive Design 
+@media screen and (max-width: 768px) {
+    .menu-icon {
+        display: block;
+    }
+    
+    .nav-list {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 60px;
+        left: 0;
+        width: 100%;
+        background-color: #333;
+        text-align: center;
+        padding-top: 10px 0;
+    }
+    
+    .nav-list.active {
+        display: flex;
+    }
+    
+    .nav-list li {
+        margin: 10px 0;
+    }
+}
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.content {
+    text-align: center;
+    width: 80%;
+    max-width: 500px;
+    position: relative;  Add position relative 
+}
+
+.content h1 {
+    font-size: 45px;
+    margin-bottom: 36px;  Add margin to create space between h1 and form 
+    margin-top: -10px;
+}
+
+.contact-form {
+    width: 100%;  Set form width to 100% 
+    background-color:#996666;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(30, 23, 23);
+    padding: 20px;
+    position: relative;  Add position relative 
+    top: -20px;  Adjust to move the form up 
+}
+
+.contact-form input[type="text"],
+.contact-form input[type="email"],
+.contact-form textarea {
+    width: calc(100% - 20px); 
+    padding: 10px;
+    margin: 10px auto; 
+    display: block; 
+    border: 1px solid #160857;
+    border-radius: 5px;
+    box-sizing: border-box;
+}
+
+.contact-form input[type="submit"] {
+    width: calc(100% - 20px);  Adjust width to accommodate padding 
+    padding: 10px;
+    margin: 10px auto;  Center horizontally 
+    display: block;  Ensure button is displayed as block element 
+    border: none;
+    border-radius: 5px;
+    background-color: black;
+    color: #fff;
+    cursor: pointer;
+}
+
+.contact-form input[type="text"]:hover,
+.contact-form input[type="email"]:hover,
+.contact-form textarea:hover {
+    border: 1px solid #e2b3b3;  Change border color on hover 
+}
+
+.contact-form input[type="submit"]:hover {
+    background-color: rgb(110, 98, 98);
+}*/

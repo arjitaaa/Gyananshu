@@ -1,0 +1,94 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reset Password</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin: 50px;
+        }
+        form {
+            display: inline-block;
+            text-align: left;
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+        }
+        input {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        #error-message {
+            color: red;
+            font-size: 14px;
+            display: none;
+        }
+        input[type="submit"] {
+            background-color: #28a745;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        input[type="submit"]:hover {
+            background-color: #218838;
+        }
+    </style>
+
+    <script>
+        function getTokenFromURL() {
+            const params = new URLSearchParams(window.location.search);
+            return params.get('token');
+        }
+
+        function validateForm(event) {
+            event.preventDefault(); // Prevent form submission if validation fails
+
+            let password = document.getElementById("password").value;
+            let confirmPassword = document.getElementById("confirmPassword").value;
+            let errorMessage = document.getElementById("error-message");
+
+            
+
+            if (password !== confirmPassword) {
+                errorMessage.textContent = "Passwords do not match!";
+                errorMessage.style.display = "block";
+                return false;
+            }
+
+            errorMessage.style.display = "none"; // Hide error message if everything is fine
+            document.getElementById("resetForm").submit(); // Submit form if validation passes
+        }
+
+        window.onload = function () {
+            document.getElementById("token").value = getTokenFromURL();
+        };
+    </script>
+</head>
+<body>
+    <h2>Reset Your Password</h2>
+    <p>Please enter your new password below.</p>
+    
+    <form id="resetForm" action="forgotreset" method="POST" onsubmit="validateForm(event)">
+        <label for="password">New Password:</label>
+        <input type="password" id="password" name="password" required><br>
+
+        <label for="confirmPassword">Confirm Password:</label>
+        <input type="password" id="confirmPassword" name="confirmPassword" required><br>
+
+        <input type="hidden" id="token" name="token">
+        
+        <p id="error-message"></p>
+
+        <input type="submit" value="Reset Password">
+    </form>
+</body>
+</html>

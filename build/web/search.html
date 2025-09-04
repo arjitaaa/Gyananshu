@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Faculty Records</title>
+    <link rel="stylesheet" href="search.css" />
+    <script>
+        function toggleMenu() {
+            const navList = document.querySelector(".nav-list");
+            navList.classList.toggle("active");
+        }
+    </script>
+  
+</head>
+
+<body>
+<nav class="navbar">
+    <div class="logo"><img src="images/logo.png" alt="logo"></div>
+    <div class="menu-icon" onclick="toggleMenu()">&#9776;</div>
+    <ul class="nav-list">
+        <li><a href="index.html">HOME</a></li>
+        <li><a href="aboutus.html">ABOUT US</a></li>
+        <li><a href="register.html">REGISTRATION</a></li>
+        <!--<li><a href="contactus.html">CONTACT US</a></li>-->
+        <li><a href="search.html">SEARCH</a></li>
+        <li class="login-item">
+            <a href="#">LOGIN</a>
+            <div class="dropdown">
+                <a href="login.html">Faculty</a>
+                <a href="adminLogin.html">Admin</a>
+            </div>
+        </li>
+    </ul>
+    <div class="BVlogo">
+        <img src="images/BVLogo.png" alt="BV Logo" height="70px" width="auto" />
+    </div>
+</nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        <h1 class="heading">Search  Records</h1>
+        <form action="search" method="post" class="search-form">
+            <label for="criteria">Search by:</label>
+            <select name="searchCriteria" id="criteria" required>
+                <option value="" disabled selected>Search Using</option>
+                <option value="facultyName">Faculty Name</option>
+                <option value="designation">Designation</option>
+                <option value="PublicationDateRange">Range of Publication</option>
+                <option value="expertise">Expertise</option>
+                <option value="publicationType">Publication Type</option>
+                <option value="publicationName">Publication Title</option>
+                <option value="Department">Department</option>
+                <option value="event">Conference/Workshop/FDP</option>
+            </select>
+
+            <label for="input">Enter Search Term:</label>
+            <input type="text" id="input" name="searchInput" placeholder="Enter your search term" required>
+
+
+            <!-- Publication Type Dropdown (Initially Hidden) -->
+            <label for="publicationTypeDropdown" id="pubTypeLabel" style="display: none;">Select Type:</label>
+            <select id="publicationTypeDropdown" name="publicationType" style="display: none;">
+                <option value="" disabled selected>Type</option>
+                <option value="Article">Article</option>
+                <option value="Book">Book</option>
+                <option value="Book Chapter">Book Chapter</option>
+                <option value="Conference Paper">Conference Paper</option>
+                <option value="Conference Proceedings">Conference Proceedings</option>
+                <option value="Other">Other</option>
+            </select>
+        
+            <!-- Conference/Workshop/FDP Dropdown (Initially Hidden) -->
+            <label for="eventTypeDropdown" id="eventTypeLabel" style="display: none;">Select Event Type:</label>
+            <select id="eventTypeDropdown" name="eventType" style="display: none;">
+                <option value="" disabled selected>Type</option>
+                <option value="Conference">Conference</option>
+                <option value="Workshop">Workshop</option>
+                <option value="FDP">FDP</option>
+            </select>
+    
+            
+            <div class="search-option" id="searchOptionDiv">
+                <label for="searchOption">Search Option:</label>
+                <select name="searchOption" id="searchOption">
+                    <option value="free">Free Search</option>
+                    <option value="exact">Exact Search</option>
+                </select>
+            </div>
+
+            <div class="date-fields" id="dateFields">
+                <label for="startDate">Start Date:</label>
+                <input type="date" id="startDate" name="startDate">
+
+                <label for="endDate">End Date:</label>
+                <input type="date" id="endDate" name="endDate">
+            </div>
+
+            <button type="submit" class="search-btn">Search</button>
+        </form>
+        <p class="note">Note: Choose the appropriate search criteria and provide a relevant search term.</p>
+        
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <h3 class="contact">Get in touch</h3>
+        <h4>Department of Computer Science<br>Banasthali Vidyapith<br>Jaipur, Rajasthan</h4>
+        <h5 class="fill-white">Copyright &copy;2025 Gyananshu: The Research Nexus</h5>
+    </footer>
+
+    <script>
+
+
+document.addEventListener("DOMContentLoaded", function () {
+    const criteria = document.getElementById("criteria");
+    const searchOptionDiv = document.getElementById("searchOptionDiv");
+    const dateFields = document.getElementById("dateFields");
+    const searchInput = document.getElementById("input"); 
+    const searchInputLabel = document.querySelector("label[for='input']"); 
+    const pubTypeDropdown = document.getElementById("publicationTypeDropdown"); 
+    const pubTypeLabel = document.getElementById("pubTypeLabel"); 
+    const eventTypeDropdown = document.getElementById("eventTypeDropdown"); 
+    const eventTypeLabel = document.getElementById("eventTypeLabel"); 
+    const searchForm = document.querySelector("form"); 
+
+    criteria.addEventListener("change", function () {
+        const value = criteria.value;
+
+        if (value === "facultyName" || value === "designation") {
+            searchOptionDiv.style.display = "block";
+            dateFields.style.display = "none";
+            searchInput.style.display = "block";
+            searchInput.required = true;
+            searchInputLabel.style.display = "block";
+            pubTypeDropdown.style.display = "none";
+            pubTypeLabel.style.display = "none";
+            pubTypeDropdown.required = false;
+            eventTypeDropdown.style.display = "none";
+            eventTypeLabel.style.display = "none";
+            eventTypeDropdown.required = false;
+        } else if (value === "event") {
+            searchOptionDiv.style.display = "none";
+            dateFields.style.display = "block";
+            searchInput.style.display = "none";
+            searchInput.required = false;
+            searchInputLabel.style.display = "none";
+            pubTypeDropdown.style.display = "none";
+            pubTypeLabel.style.display = "none";
+            pubTypeDropdown.required = false;
+            eventTypeDropdown.style.display = "block";
+            eventTypeLabel.style.display = "block";
+            eventTypeDropdown.required = true;
+        } else if (value === "PublicationDateRange") {
+            searchOptionDiv.style.display = "none";
+            dateFields.style.display = "block";
+            searchInput.style.display = "none";
+            searchInputLabel.style.display = "none";
+            searchInput.required = false;
+            pubTypeDropdown.style.display = "none";
+            pubTypeLabel.style.display = "none";
+            pubTypeDropdown.required = false;
+            eventTypeDropdown.style.display = "none";
+            eventTypeLabel.style.display = "none";
+            eventTypeDropdown.required = false;
+        } else if (value === "publicationType") {
+            searchOptionDiv.style.display = "none";
+            dateFields.style.display = "none";
+            searchInput.style.display = "none";
+            searchInputLabel.style.display = "none";
+            searchInput.required = false;
+            searchInput.value = "";
+            pubTypeDropdown.style.display = "block";
+            pubTypeLabel.style.display = "block";
+            pubTypeDropdown.required = true;
+            eventTypeDropdown.style.display = "none";
+            eventTypeLabel.style.display = "none";
+            eventTypeDropdown.required = false;
+        } else {
+            searchOptionDiv.style.display = "none";
+            dateFields.style.display = "none";
+            searchInput.style.display = "block";
+            searchInput.required = true;
+            searchInputLabel.style.display = "block";
+            pubTypeDropdown.style.display = "none";
+            pubTypeLabel.style.display = "none";
+            pubTypeDropdown.required = false;
+            eventTypeDropdown.style.display = "none";
+            eventTypeLabel.style.display = "none";
+            eventTypeDropdown.required = false;
+        }
+    });
+
+    // Modify the search value before form submission
+    searchForm.addEventListener("submit", function (event) {
+        const searchType = criteria.value;
+        let searchValue = "";
+
+        if (searchType === "publicationType") {
+            searchValue = pubTypeDropdown.value;
+            if (!searchValue) {
+                event.preventDefault(); // Stop submission if nothing is selected
+                alert("Please select a publication type.");
+                return;
+            }
+        } else if (searchType === "event") {
+            searchValue = eventTypeDropdown.value;
+            if (!searchValue) {
+                event.preventDefault(); // Stop submission if nothing is selected
+                alert("Please select an event type.");
+                return;
+            }
+        } else {
+            searchValue = searchInput.value.trim();
+        }
+
+        // Ensure the correct value is being sent
+        searchInput.value = searchValue;
+    });
+});
+
+
+</script>
+
+
+
+</body>
+
+</html>
+
+
